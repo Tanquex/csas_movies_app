@@ -1,0 +1,28 @@
+import 'package:csas_movies_app/config/theme/app_theme.dart';
+import 'package:csas_movies_app/presentation/screens/screens.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+void main() {
+  runApp(
+    ProviderScope(child:const MainApp())
+    );
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  //animate_do, card_swiper, dto, flutter_detenv,flutter_riverpod, go/router, youtuber_player
+  @override
+  Widget build(BuildContext context) {
+    return  MaterialApp(
+      home: HomeScreen(),
+      debugShowCheckedModeBanner: false,
+      theme:AppTheme().getTheme(),
+    );
+  }
+}
+
+//animate_do, card_swiper, dio, flutter_dotenv, flutter_riverpod, go_router, youtube_player_flutter
+
+// git commit -m "init: Configuracion del Proyecto Inicial "
