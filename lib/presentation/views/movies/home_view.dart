@@ -1,11 +1,29 @@
+import 'package:csas_movies_app/presentation/providers/providers.dart';
 import 'package:csas_movies_app/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HomeView extends StatelessWidget {
+class HomeView extends ConsumerStatefulWidget {
   const HomeView({super.key});
 
   @override
+  ConsumerState<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends ConsumerState<HomeView> {
+
+  @override
+  void initState(){
+    super.initState();
+
+    ref.read(nowPlayingMoviesProvider.notifier).loadNextPage();
+  }
+
+
+  @override
   Widget build(BuildContext context) {
+    final nowPlayingMovies=ref.watch(nowPlayingMoviesProvider);
+
     return CustomScrollView(
       slivers: [
         SliverAppBar(
