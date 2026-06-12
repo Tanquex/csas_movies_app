@@ -23,6 +23,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
   @override
   Widget build(BuildContext context) {
     final nowPlayingMovies=ref.watch(nowPlayingMoviesProvider);
+    // print(nowPlayingMovies);
 
     return CustomScrollView(
       slivers: [
@@ -39,8 +40,13 @@ class _HomeViewState extends ConsumerState<HomeView> {
             (context, index) {
               return Column(
                 children:[
-                  MoviesSlideshow(movies: []),
-                  Text('data'),
+                  MoviesSlideshow(movies: nowPlayingMovies),
+                  
+                  MovieHorizontalListview
+                  (movies: nowPlayingMovies,
+                  title: "En Cines",
+                  subTitle: "A partir de",
+                  ),
                 ],
               );
 
