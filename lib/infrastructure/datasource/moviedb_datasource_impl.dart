@@ -1,6 +1,7 @@
 import 'package:csas_movies_app/config/config.dart';
 import 'package:csas_movies_app/domain/domain.dart';
 import 'package:csas_movies_app/infrastructure/mappers/movie_mapper.dart';
+import 'package:csas_movies_app/infrastructure/models/moviedb/moviedb_detail.dart';
 import 'package:csas_movies_app/infrastructure/models/moviedb/moviedb_response.dart';
 import 'package:dio/dio.dart';
 
@@ -16,9 +17,16 @@ class MoviedbDatasourceImpl extends MoviesDatasource {
 
 
   @override
-  Future<Movie> getMovieById(String id) {
-    // TODO: implement getMovieById
-    throw UnimplementedError();
+  Future<Movie> getMovieById(String id) async {
+    final response=await dio.get('/movie/$id');
+    if (response.statusCode!=200) throw Exception('Movie with id $id not found');
+      
+      
+      final detail=MovieDbDetail.fromJson(response.data);
+      final Movie movie= MovieMapper.movieDetailToEntity(detail);
+      return movie;
+
+
   }
 
   @override
@@ -28,12 +36,11 @@ class MoviedbDatasourceImpl extends MoviesDatasource {
       'page': page
     });
 
-    print(response.data);
 
     final movieDbResponse=MovieDbResponse.fromJson(response.data);
     final List<Movie> movies =movieDbResponse.results.map((moviedb) => MovieMapper.movieDbToEntity(moviedb)).toList();
 
-    return [];
+    return movies;
   }
 
   @override
@@ -75,3 +82,5 @@ class MoviedbDatasourceImpl extends MoviesDatasource {
 }
 
 //! git commit -m "add: Uso de estructura Limpia"
+
+//! git commit -m "fix:Correccion de pelicular (horizontal) y configuracion de go router"

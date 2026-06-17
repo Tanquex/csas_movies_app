@@ -32,7 +32,7 @@ class MoviesSlideshow extends StatelessWidget {
       
             )
           ),
-          autoplayDelay: 500,
+          autoplayDelay: 5000,
           itemCount: filters.length,
           itemBuilder: (context, index) => _Slide(movie: movies[index],),
           ),
