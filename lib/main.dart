@@ -2,6 +2,7 @@ import 'package:csas_movies_app/config/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 
 void main() async {
@@ -18,6 +19,8 @@ class MainApp extends StatelessWidget {
   //animate_do, card_swiper, dto, flutter_detenv,flutter_riverpod, go/router, youtuber_player
   @override
   Widget build(BuildContext context) {
+    initializeDateFormatting();
+    
     return  MaterialApp.router(
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
