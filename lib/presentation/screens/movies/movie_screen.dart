@@ -1,10 +1,12 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:csas_movies_app/config/config.dart';
 import 'package:csas_movies_app/presentation/providers/providers.dart';
+import 'package:csas_movies_app/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../domain/domain.dart';
+import '../../widgets/movies/movie_rating.dart';
 
 class MovieScreen extends ConsumerStatefulWidget {
   static const name = 'movie-screen';
@@ -62,10 +64,11 @@ class _MovieDetails extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        //TODO: Titulo Overview y rating
+        // Titulo Overview y rating
         _TitleAndOverview(movie: movie),
 
         //TODO: Generos de la pelic
+        MovieGenres(movie: movie)
 
         //TODO: Actores de la peli
 
@@ -109,6 +112,8 @@ class _TitleAndOverview extends StatelessWidget {
                       ? movie.overview
                       : 'Sin Informacion',
                 ),
+                SizedBox(height: 10,),
+                MovieRating(voteAverage: movie.voteAverage,),
                 Row(
                   children: [
                     Text('Estreno: ', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -219,3 +224,5 @@ class _CustomGradient extends StatelessWidget {
 
 
 //! git commit -m "fix: Construccion del detalle de la pelicula"
+
+//! git commit -m "add: implementacion de generos de las pelicula y correccion de bugs"
