@@ -44,6 +44,12 @@ class MovieRepositoryImpl extends MoviesRepository {
   Future<List<Movie>> searchMovie(String query) {
     return datasource.searchMovie(query);
   }
+  
+  @override
+  Future<List<Actor>> getActorsByMovie(String movieId) {
+    // TODO: implement getActorsByMovie
+    throw UnimplementedError();
+  }
 
   
 

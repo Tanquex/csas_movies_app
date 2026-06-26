@@ -24,6 +24,7 @@ class _MovieScreenState extends ConsumerState<MovieScreen> {
     super.initState();
 
     ref.read(movieInfoProvider.notifier).loadMovie(widget.movieId);
+    ref.read(ActorsByMovieProvider.notifier).loadActors(widget.movieId);
   }
 
   @override
@@ -67,10 +68,11 @@ class _MovieDetails extends StatelessWidget {
         // Titulo Overview y rating
         _TitleAndOverview(movie: movie),
 
-        //TODO: Generos de la pelic
-        MovieGenres(movie: movie)
+        // Generos de la pelic
+        MovieGenres(movie: movie),
 
         //TODO: Actores de la peli
+        ActorsByMovie(movieId: movie.id.toString()),
 
         //TODO: Trailers de la pelicula
 
@@ -91,7 +93,7 @@ class _TitleAndOverview extends StatelessWidget {
     final textStyle = Theme.of(context).textTheme;
 
     return Padding(
-      padding: EdgeInsetsGeometry.symmetric(horizontal: 8, vertical: 15),
+      padding: EdgeInsetsGeometry.symmetric(horizontal: 8, ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
