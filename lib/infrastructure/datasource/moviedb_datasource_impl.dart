@@ -10,7 +10,7 @@ class MoviedbDatasourceImpl extends MoviesDatasource {
       baseUrl: Enviroment.apiUrl,
       queryParameters: {
         'api_key': Enviroment.theMovieDbKey,
-        'languaje': Enviroment.language,
+        'language': Enviroment.language,
       },
     ),
   );
@@ -43,15 +43,13 @@ class MoviedbDatasourceImpl extends MoviesDatasource {
 
   @override
   Future<List<Actor>> getActorsByMovie(String movieId) async {
-    final response = await dio.get(
-      '/movie/$movieId/credits'
-    );
+    final response = await dio.get('/movie/$movieId/credits');
 
-    final credits=MovieDbCredits.fromJson(response.data);
+    final credits = MovieDbCredits.fromJson(response.data);
 
-    List<Actor> actors = credits.cast.map(
-      (cast) => ActorMapper.castToEntity(cast)
-    ).toList();
+    List<Actor> actors = credits.cast
+        .map((cast) => ActorMapper.castToEntity(cast))
+        .toList();
     return actors;
   }
 
@@ -80,9 +78,20 @@ class MoviedbDatasourceImpl extends MoviesDatasource {
   }
 
   @override
-  Future<List<dynamic>> getYoutubeVideoById(String movieId) {
-    // TODO: implement getYoutubeVideoById
-    throw UnimplementedError();
+  Future<List<Video>> getYoutubeVideoById(String movieId) async {
+    final response=await dio.get('/movie/$movieId/videos');
+    final videosResponse=MovieDbVideosResponse.fromJson(response.data);
+    final videos = <Video>[];
+
+    for(final v in videosResponse.results){
+      if(v.site=="Youtube"){
+        final video=VideoMapper.movieDbVideoToEntity(v);
+        videos.add(video);
+      }
+    }
+
+
+    return videos;
   }
 
   @override

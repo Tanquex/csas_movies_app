@@ -4,7 +4,7 @@ import 'package:csas_movies_app/presentation/providers/providers.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
 final nowPlayingMoviesProvider=StateNotifierProvider<MoviesNotifier,List<Movie>>((ref){
-  final fetchMoreMovies=ref.watch(movieRepositoryprovider).getNowPlaying;
+  final fetchMoreMovies=ref.watch(movieRepositoryProvider).getNowPlaying;
 
   return MoviesNotifier(fetchMoreMovies: fetchMoreMovies);
 

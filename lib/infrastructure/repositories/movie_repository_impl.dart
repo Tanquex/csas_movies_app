@@ -1,7 +1,6 @@
 import 'package:csas_movies_app/domain/domain.dart';
 
 class MovieRepositoryImpl extends MoviesRepository {
-
   final MoviesDatasource datasource;
   MovieRepositoryImpl(this.datasource);
 
@@ -12,12 +11,12 @@ class MovieRepositoryImpl extends MoviesRepository {
 
   @override
   Future<List<Movie>> getNowPlaying({int page = 1}) {
-    return datasource.getNowPlaying(page:page);
+    return datasource.getNowPlaying(page: page);
   }
 
   @override
   Future<List<Movie>> getPopular({int page = 1}) {
-    return datasource.getPopular(page:page);
+    return datasource.getPopular(page: page);
   }
 
   @override
@@ -27,16 +26,16 @@ class MovieRepositoryImpl extends MoviesRepository {
 
   @override
   Future<List<Movie>> getTopRated({int page = 1}) {
-    return datasource.getTopRated(page:page);
+    return datasource.getTopRated(page: page);
   }
 
   @override
   Future<List<Movie>> getUpcoming({int page = 1}) {
-    return datasource.getUpcoming(page:page);
+    return datasource.getUpcoming(page: page);
   }
 
   @override
-  Future<List<dynamic>> getYoutubeVideoById(String movieId) {
+  Future<List<Video>> getYoutubeVideoById(String movieId) {
     return datasource.getYoutubeVideoById(movieId);
   }
 
@@ -44,13 +43,9 @@ class MovieRepositoryImpl extends MoviesRepository {
   Future<List<Movie>> searchMovie(String query) {
     return datasource.searchMovie(query);
   }
-  
+
   @override
   Future<List<Actor>> getActorsByMovie(String movieId) {
-    // TODO: implement getActorsByMovie
-    throw UnimplementedError();
+    return datasource.getActorsByMovie(movieId);
   }
-
-  
-
 }

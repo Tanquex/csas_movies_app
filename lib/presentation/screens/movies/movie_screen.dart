@@ -75,8 +75,11 @@ class _MovieDetails extends StatelessWidget {
         ActorsByMovie(movieId: movie.id.toString()),
 
         //TODO: Trailers de la pelicula
+        VideosFromMovie(movieId:movie.id.toString() ),
 
         //TODO:Peliculas similares
+
+        SizedBox(height: 80,),
       ],
     );
   }
@@ -166,8 +169,9 @@ class _CustomSliverAppBar extends StatelessWidget {
                 movie.posterPath,
                 fit: BoxFit.cover,
                 loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress != null)
+                  if (loadingProgress != null) {
                     return CircularProgressIndicator();
+                  }
                   return FadeIn(child: child);
                 },
               ),
